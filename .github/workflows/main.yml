@@ -1,0 +1,37 @@
+name: build
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  checks:
+    name: Tests (common + skyblock + games logic)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.4.0' }
+      - name: Run tests
+        run: gradle runChecks --console=plain 2>&1 | tee checks.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: checks-log, path: checks.log }
+
+  fabric:
+    name: Build Fabric mod (26.1.2)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.4.0' }
+      - name: Build mod
+        run: gradle :platform:fabric:build --console=plain --stacktrace 2>&1 | tee fabric-build.log
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with: { name: skyblocknet-mod, path: platform/fabric/build/libs/*.jar, if-no-files-found: warn }
+      - name: Upload build log (paste errors from here)
+        uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: fabric-build-log, path: fabric-build.log }
