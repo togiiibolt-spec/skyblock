@@ -1,0 +1,6 @@
+dependencies { api project(':common') }
+tasks.register('runChecks', JavaExec) {
+    dependsOn 'testClasses'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'net.skyblocknet.games.GamesTests'
+}

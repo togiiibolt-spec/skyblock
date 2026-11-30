@@ -1,0 +1,3 @@
+rootProject.name = 'SkyBlockNetwork'
+include 'common', 'skyblock', 'games'
+include 'platform:fabric'

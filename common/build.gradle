@@ -1,0 +1,5 @@
+tasks.register('runChecks', JavaExec) {
+    dependsOn 'testClasses'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'net.skyblocknet.common.Tests'
+}

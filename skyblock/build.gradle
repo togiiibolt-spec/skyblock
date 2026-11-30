@@ -1,0 +1,9 @@
+dependencies { api project(':common') }
+['SkyBlockTests', 'SkyBlockTests2', 'SkyBlockTests3', 'SkyBlockTests4', 'MapTests'].each { n ->
+    tasks.register("run${n}", JavaExec) {
+        dependsOn 'testClasses'
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = "net.skyblocknet.skyblock.${n}"
+    }
+}
+tasks.register('runChecks') { dependsOn 'runSkyBlockTests', 'runSkyBlockTests2', 'runSkyBlockTests3', 'runSkyBlockTests4', 'runMapTests' }
