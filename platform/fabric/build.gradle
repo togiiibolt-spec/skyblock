@@ -1,6 +1,9 @@
 plugins { id 'net.fabricmc.fabric-loom' version "${loom_version}" }
 
-repositories { mavenCentral() }
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+}
 tasks.withType(JavaCompile) { options.release = 25; options.encoding = 'UTF-8' }
 
 dependencies {
