@@ -1,3 +1,11 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
 rootProject.name = 'SkyBlockNetwork'
 include 'common', 'skyblock', 'games'
-include 'platform:fabric'
+// The test job passes -Pnofabric so tests run even if the Minecraft/Loom setup is broken.
+if (!settings.hasProperty('nofabric')) include 'platform:fabric'
